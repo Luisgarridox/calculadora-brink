@@ -4,50 +4,35 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#151515">
-<title>Calculadora de descuentos</title>
+<title>Calculadora de descuentos | Brink</title>
 <style>
 :root{color-scheme:light;--red:#bf0e15;--ink:#171717;--muted:#5b626b;--line:#e4e6e8;--paper:#f4f5f6;--white:#fff}
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-header{background:var(--ink);color:#fff;padding:22px 20px}
-.header-inner{max-width:760px;margin:auto}
-header p{margin:0 0 5px;color:#d5d5d5;font-size:14px}
-h1{font-size:clamp(24px,6vw,34px);line-height:1.1;margin:0;font-weight:750}
-main{max-width:760px;margin:24px auto;padding:0 16px 36px}
-.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px #1717170b}
-label{display:block;font-weight:650;margin-bottom:8px}
-.input-wrap{position:relative}
-.currency{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--muted);font-weight:650}
-input{width:100%;min-height:58px;padding:12px 14px 12px 40px;border:1px solid #cbd0d5;border-radius:12px;font:inherit;font-size:22px;font-weight:650;color:var(--ink);outline:none}
-input:focus{border-color:var(--red);box-shadow:0 0 0 3px #bf0e1524}
-.hint{color:var(--muted);font-size:14px;margin:8px 0 22px}
-.result{background:#fff7f7;border:1px solid #f0d0d1;border-radius:14px;padding:18px;margin-top:6px}
-.result-label{font-size:14px;color:var(--muted);font-weight:600}
-.final{font-size:clamp(32px,9vw,46px);line-height:1.1;font-weight:800;color:var(--red);margin:6px 0 4px;overflow-wrap:anywhere}
-.saved{font-size:15px;color:var(--muted)}
-.details{margin-top:20px;border-top:1px solid var(--line)}
-.row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
-.row span:first-child{color:var(--muted)}
-.row strong{text-align:right}
-.note{margin:18px 2px 0;color:var(--muted);font-size:14px}
-@media(max-width:420px){header{padding:19px 16px}main{margin:16px auto;padding:0 12px 28px}.card{padding:18px 16px;border-radius:15px}.row{font-size:15px}}
+header{background:var(--ink);color:#fff;padding:17px 20px}.header-inner{max-width:760px;margin:auto;display:flex;align-items:center;gap:20px}.brand{width:130px;height:72px;object-fit:contain;object-position:left center;background:#fff;border-radius:8px;padding:4px}header p{margin:0 0 5px;color:#d5d5d5;font-size:14px}h1{font-size:clamp(24px,6vw,34px);line-height:1.1;margin:0;font-weight:750}
+main{max-width:760px;margin:24px auto;padding:0 16px 36px}.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px #1717170b}.field-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{min-width:0}label{display:block;font-weight:650;margin-bottom:8px}.input-wrap{position:relative}.prefix{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--muted);font-weight:650}input{width:100%;min-height:54px;padding:11px 14px 11px 40px;border:1px solid #cbd0d5;border-radius:12px;font:inherit;font-size:20px;font-weight:650;color:var(--ink);outline:none}input:focus{border-color:var(--red);box-shadow:0 0 0 3px #bf0e1524}input[aria-invalid="true"]{border-color:var(--red)}.hint{color:var(--muted);font-size:14px;margin:7px 0 0;min-height:20px}.price-field{margin-bottom:18px}.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:17px 0 18px}.rule-label{font-size:14px;color:var(--muted)}button{border:1px solid #cbd0d5;background:#fff;border-radius:9px;padding:9px 12px;font:inherit;font-size:14px;font-weight:650;color:var(--ink);cursor:pointer}button:hover{border-color:var(--red);color:var(--red)}.result{background:#fff7f7;border:1px solid #f0d0d1;border-radius:14px;padding:18px;margin-top:6px}.result-label{font-size:14px;color:var(--muted);font-weight:600}.final{font-size:clamp(34px,9vw,48px);line-height:1.1;font-weight:800;color:var(--red);margin:6px 0 4px;overflow-wrap:anywhere}.usd-note{font-size:14px;font-weight:650;color:var(--ink)}.saved{font-size:15px;color:var(--muted);margin-top:3px}.details{margin-top:18px;border-top:1px solid var(--line)}.row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.row span:first-child{color:var(--muted)}.row strong{text-align:right}.section-title{font-size:18px;margin:24px 0 12px}.conversion{padding-top:2px}.conversion-result{margin:12px 0 0;padding:14px 16px;border-radius:12px;background:#f4f5f6;font-weight:750;font-size:20px}.conversion-result.invalid{font-size:15px;font-weight:500;color:var(--muted)}.note{margin:16px 2px 0;color:var(--muted);font-size:14px}.error{color:var(--red)!important}
+@media(max-width:480px){header{padding:15px 16px}.header-inner{gap:13px}.brand{width:100px;height:58px}main{margin:16px auto;padding:0 12px 28px}.card{padding:18px 16px;border-radius:15px}.field-grid{grid-template-columns:1fr;gap:14px}.price-field{margin-bottom:16px}.actions{align-items:flex-start;flex-direction:column}.row{font-size:15px}}
 </style>
 </head>
 <body>
-<header><div class="header-inner"><p>Herramienta de cálculo</p><h1>Calculadora de descuentos</h1></div></header>
+<header><div class="header-inner"><img class="brand" src="brink-logo.png" alt="Brink — Conquistando Territorios"><div><p>Herramienta de cálculo</p><h1>Calculadora de descuentos</h1></div></div></header>
 <main><section class="card" aria-label="Calculadora">
-<label for="price">Precio del reporte del sistema</label>
-<div class="input-wrap"><span class="currency">$</span><input id="price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00" autocomplete="off"></div>
-<p class="hint">Introduce el precio base. Se aplican los descuentos en secuencia.</p>
-<div class="result" aria-live="polite"><div class="result-label">Precio final</div><div class="final" id="final">$0,00</div><div class="saved" id="saved">Ahorro: $0,00</div></div>
-<div class="details"><div class="row"><span>Precio base</span><strong id="base">$0,00</strong></div><div class="row"><span>Después del 30%</span><strong id="step1">$0,00</strong></div><div class="row"><span>Después del 10% adicional</span><strong id="step2">$0,00</strong></div><div class="row"><span>Descuento efectivo total</span><strong>37%</strong></div></div>
-<p class="note">El 10% se calcula sobre el precio ya rebajado por el primer descuento.</p>
+<div class="field price-field"><label for="price">Precio del reporte del sistema (USD)</label><div class="input-wrap"><span class="prefix">$</span><input id="price" type="text" inputmode="decimal" placeholder="0,00" autocomplete="off" aria-describedby="price-hint price-error"></div><p class="hint" id="price-hint">Introduce el precio base en dólares.</p><p class="hint error" id="price-error" aria-live="polite"></p></div>
+<div class="field-grid"><div class="field"><label for="commercial">Descuento comercial (%)</label><div class="input-wrap"><span class="prefix">%</span><input id="commercial" type="text" inputmode="decimal" value="39" autocomplete="off" aria-describedby="commercial-error"></div><p class="hint error" id="commercial-error" aria-live="polite"></p></div><div class="field"><label for="prompt">Pronto pago (%)</label><div class="input-wrap"><span class="prefix">%</span><input id="prompt" type="text" inputmode="decimal" value="10" autocomplete="off" aria-describedby="prompt-error"></div><p class="hint error" id="prompt-error" aria-live="polite"></p></div></div>
+<div class="actions"><span class="rule-label">Regla habitual: 39% + 10% sucesivos</span><button type="button" id="reset">Restablecer regla habitual</button></div>
+<div class="result" aria-live="polite"><div class="result-label">Precio final USD</div><div class="final" id="final">$0,00</div><div class="usd-note">USD · Más flete</div><div class="saved" id="saved">Ahorro: $0,00</div></div>
+<div class="details"><div class="row"><span>Precio base</span><strong id="base">$0,00</strong></div><div class="row"><span id="step1-label">Después del 39% comercial</span><strong id="step1">$0,00</strong></div><div class="row"><span id="step2-label">Después del 10% pronto pago</span><strong id="step2">$0,00</strong></div><div class="row"><span>Descuento efectivo total</span><strong id="total">45,1%</strong></div></div>
+<section class="conversion" aria-label="Equivalente en bolívares"><h2 class="section-title">Equivalente en bolívares</h2><div class="field"><label for="rate">Tasa (Bs por USD)</label><div class="input-wrap"><span class="prefix">Bs</span><input id="rate" type="text" inputmode="decimal" placeholder="Ej.: 40" autocomplete="off" aria-describedby="rate-hint rate-error"></div><p class="hint" id="rate-hint">Bs por cada 1 USD.</p><p class="hint error" id="rate-error" aria-live="polite"></p></div><p class="conversion-result invalid" id="bs-result" aria-live="polite">Introduce una tasa válida para calcular los bolívares.</p></section>
+<p class="note">Los descuentos se aplican uno después del otro. El precio no incluye flete, impuestos ni otros cargos. El equivalente en bolívares usa la tasa manual que introduzcas.</p>
 </section></main>
 <script>
-const input=document.getElementById('price');
-const money=n=>'$'+(Number.isFinite(n)?n:0).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
-function calculate(){const raw=Number(input.value);const base=Number.isFinite(raw)&&raw>0?raw:0;const first=base*0.70;const final=first*0.90;document.getElementById('base').textContent=money(base);document.getElementById('step1').textContent=money(first);document.getElementById('step2').textContent=money(final);document.getElementById('final').textContent=money(final);document.getElementById('saved').textContent='Ahorro: '+money(base-final);}
-input.addEventListener('input',calculate);calculate();
+const $=id=>document.getElementById(id);const price=$('price'),commercial=$('commercial'),promptPay=$('prompt'),rate=$('rate');const fmt=n=>n.toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
+function parseInput(el){let s=el.value.trim().replace(/\s/g,'');if(!s)return null;if(s.includes(',')&&s.includes('.')){if(s.lastIndexOf(',')>s.lastIndexOf('.'))s=s.replace(/\./g,'').replace(',','.');else s=s.replace(/,/g,'')}else if(s.includes(','))s=s.replace(',','.');const n=Number(s);return Number.isFinite(n)?n:NaN}
+function setError(id,msg,el){$(id).textContent=msg;el.setAttribute('aria-invalid',msg?'true':'false')}
+function readPct(el,errorId){const n=parseInput(el);const err=n===null?'Introduce un porcentaje.':Number.isNaN(n)?'Escribe un número válido.':(n<0||n>100)?'El porcentaje debe estar entre 0% y 100%.':'';setError(errorId,err,el);return err?null:n}
+function calculate(){const b=parseInput(price),p1=readPct(commercial,'commercial-error'),p2=readPct(promptPay,'prompt-error');let priceErr=b===null?'':Number.isNaN(b)?'Escribe un precio válido.':b<0?'El precio debe ser mayor o igual a cero.':'';setError('price-error',priceErr,price);const validPrice=!priceErr&&b!==null;const base=validPrice?b:0,first=p1===null?0:base*(1-p1/100);const finalRaw=p1===null||p2===null?0:base*(1-p1/100)*(1-p2/100);const final=Number(finalRaw.toFixed(2));$('base').textContent=validPrice?'$'+fmt(base):'—';$('step1').textContent=validPrice&&p1!==null?'$'+fmt(first):'—';$('step2').textContent=validPrice&&p1!==null&&p2!==null?'$'+fmt(final):'—';$('final').textContent=validPrice&&p1!==null&&p2!==null?'$'+fmt(final):'—';$('saved').textContent=validPrice&&p1!==null&&p2!==null?'Ahorro: $'+fmt(base-final):'Completa los campos válidos para calcular.';$('step1-label').textContent='Después del '+(p1===null?'—':fmtPct(p1))+'% comercial';$('step2-label').textContent='Después del '+(p2===null?'—':fmtPct(p2))+'% pronto pago';$('total').textContent=p1===null||p2===null?'—':fmt((1-(1-p1/100)*(1-p2/100))*100)+'%';const r=parseInput(rate);const rateErr=r===null?'':Number.isNaN(r)?'Escribe una tasa válida.':r<=0?'La tasa debe ser mayor que cero.':'';setError('rate-error',rateErr,rate);const bs=$('bs-result');if(!validPrice||p1===null||p2===null){bs.textContent='Completa los campos válidos para convertir a bolívares.';bs.classList.add('invalid')}else if(rateErr||r===null){bs.textContent=rateErr||'Introduce una tasa válida para calcular los bolívares.';bs.classList.add('invalid')}else{bs.textContent='Equivalente: Bs '+fmt(Number((final*r).toFixed(2)));bs.classList.remove('invalid')}}
+function fmtPct(n){return n.toLocaleString('es-VE',{maximumFractionDigits:4})}
+[price,commercial,promptPay,rate].forEach(el=>el.addEventListener('input',calculate));$('reset').addEventListener('click',()=>{commercial.value='39';promptPay.value='10';calculate()});calculate();
 </script>
 </body>
 </html>
