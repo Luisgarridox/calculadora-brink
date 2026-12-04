@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#151515">
+<title>Calculadora de descuentos</title>
+<style>
+:root{color-scheme:light;--red:#bf0e15;--ink:#171717;--muted:#5b626b;--line:#e4e6e8;--paper:#f4f5f6;--white:#fff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{background:var(--ink);color:#fff;padding:22px 20px}
+.header-inner{max-width:760px;margin:auto}
+header p{margin:0 0 5px;color:#d5d5d5;font-size:14px}
+h1{font-size:clamp(24px,6vw,34px);line-height:1.1;margin:0;font-weight:750}
+main{max-width:760px;margin:24px auto;padding:0 16px 36px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:0 8px 24px #1717170b}
+label{display:block;font-weight:650;margin-bottom:8px}
+.input-wrap{position:relative}
+.currency{position:absolute;left:14px;top:50%;transform:translateY(-50%);font-size:20px;color:var(--muted);font-weight:650}
+input{width:100%;min-height:58px;padding:12px 14px 12px 40px;border:1px solid #cbd0d5;border-radius:12px;font:inherit;font-size:22px;font-weight:650;color:var(--ink);outline:none}
+input:focus{border-color:var(--red);box-shadow:0 0 0 3px #bf0e1524}
+.hint{color:var(--muted);font-size:14px;margin:8px 0 22px}
+.result{background:#fff7f7;border:1px solid #f0d0d1;border-radius:14px;padding:18px;margin-top:6px}
+.result-label{font-size:14px;color:var(--muted);font-weight:600}
+.final{font-size:clamp(32px,9vw,46px);line-height:1.1;font-weight:800;color:var(--red);margin:6px 0 4px;overflow-wrap:anywhere}
+.saved{font-size:15px;color:var(--muted)}
+.details{margin-top:20px;border-top:1px solid var(--line)}
+.row{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}
+.row span:first-child{color:var(--muted)}
+.row strong{text-align:right}
+.note{margin:18px 2px 0;color:var(--muted);font-size:14px}
+@media(max-width:420px){header{padding:19px 16px}main{margin:16px auto;padding:0 12px 28px}.card{padding:18px 16px;border-radius:15px}.row{font-size:15px}}
+</style>
+</head>
+<body>
+<header><div class="header-inner"><p>Herramienta de cálculo</p><h1>Calculadora de descuentos</h1></div></header>
+<main><section class="card" aria-label="Calculadora">
+<label for="price">Precio del reporte del sistema</label>
+<div class="input-wrap"><span class="currency">$</span><input id="price" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0,00" autocomplete="off"></div>
+<p class="hint">Introduce el precio base. Se aplican los descuentos en secuencia.</p>
+<div class="result" aria-live="polite"><div class="result-label">Precio final</div><div class="final" id="final">$0,00</div><div class="saved" id="saved">Ahorro: $0,00</div></div>
+<div class="details"><div class="row"><span>Precio base</span><strong id="base">$0,00</strong></div><div class="row"><span>Después del 30%</span><strong id="step1">$0,00</strong></div><div class="row"><span>Después del 10% adicional</span><strong id="step2">$0,00</strong></div><div class="row"><span>Descuento efectivo total</span><strong>37%</strong></div></div>
+<p class="note">El 10% se calcula sobre el precio ya rebajado por el primer descuento.</p>
+</section></main>
+<script>
+const input=document.getElementById('price');
+const money=n=>'$'+(Number.isFinite(n)?n:0).toLocaleString('es-VE',{minimumFractionDigits:2,maximumFractionDigits:2});
+function calculate(){const raw=Number(input.value);const base=Number.isFinite(raw)&&raw>0?raw:0;const first=base*0.70;const final=first*0.90;document.getElementById('base').textContent=money(base);document.getElementById('step1').textContent=money(first);document.getElementById('step2').textContent=money(final);document.getElementById('final').textContent=money(final);document.getElementById('saved').textContent='Ahorro: '+money(base-final);}
+input.addEventListener('input',calculate);calculate();
+</script>
+</body>
+</html>
