@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#151515">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
 <title>Calculadora de descuentos | Brink</title>
 <style>
 :root{color-scheme:light;--red:#bf0e15;--ink:#171717;--muted:#5b626b;--line:#e4e6e8;--paper:#f4f5f6;--white:#fff}
@@ -34,5 +36,8 @@ function calculate(){const b=parseInput(price),p1=readPct(commercial,'commercial
 function fmtPct(n){return n.toLocaleString('es-VE',{maximumFractionDigits:4})}
 [price,commercial,promptPay,rate].forEach(el=>el.addEventListener('input',calculate));$('reset').addEventListener('click',()=>{commercial.value='39';promptPay.value='10';calculate()});calculate();
 </script>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script>
 </body>
 </html>
+
+
